@@ -8,6 +8,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+/* Creator Credit */
+
+.creator-credit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-left: 16px;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.creator-label {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  color: #a18aaf;
+}
+
+.creator-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #795b91;
+}
+
+@media (max-width: 600px) {
+  .creator-credit {
+    gap: 4px;
+    padding-left: 8px;
+  }
+
+  .creator-label {
+    font-size: 8px;
+  }
+
+  .creator-name {
+    font-size: 11px;
+  }
+}
+<style>
     :root {
       --orange: #f07a3a;
       --orange-soft: #f4a261;
@@ -36,6 +77,10 @@
 
     a { color: var(--purple-deep); text-decoration: none; }
     a:hover { color: var(--orange); }
+<div class="creator-credit">
+  <span class="creator-label">CREATED BY</span>
+  <span class="creator-name">缘绘</span>
+</div>
 
     /* Nav */
     .nav {

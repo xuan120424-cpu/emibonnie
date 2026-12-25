@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emibonnie · 橙紫宇宙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #f07a3a;
+      --orange-soft: #f4a261;
+      --purple: #7b5ea7;
+      --purple-deep: #5c3d8a;
+      --purple-soft: #b8a0d4;
+      --cream: #faf7f2;
+      --ink: #2a2230;
+      --muted: #6b6270;
+      --card: rgba(255, 255, 255, 0.72);
+      --border: rgba(123, 94, 167, 0.18);
+      --shadow: 0 18px 50px rgba(92, 61, 138, 0.12);
+      --radius: 18px;
+    }* { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(240, 122, 58, 0.28), transparent 55%),
+        radial-gradient(900px 500px at 95% 5%, rgba(123, 94, 167, 0.32), transparent 50%),
+        linear-gradient(165deg, #fff5ec 0%, #f3eef9 45%, #efe6f7 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    a { color: var(--purple-deep); text-decoration: none; }
+    a:hover { color: var(--orange); }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 247, 242, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--orange), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      padding: 4px 2px;
+    }
+    .nav-links a:hover { color: var(--purple-deep); }
+.hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero-badge span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--purple));
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--orange), var(--purple-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 38ch;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(92, 61, 138, 0.06);
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background:
+        linear-gradient(145deg, rgba(240,122,58,0.35), rgba(123,94,167,0.45)),
+        #c9b8d9;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(240,122,58,0.25), transparent 40%);
+    }
+    .hero-card {
+      position: relative;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 16px 18px;
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.6);
+    }.hero-card strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .hero-card span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 22px;
+    }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 8px 0 0;
+    }
+
+    /* Profile cards */
+    .profiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .profile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .profile .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .profile h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+    .profile .name-th {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }.facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      font-size: 0.9rem;
+    }
+    .facts dt { color: var(--muted); font-size: 0.78rem; }
+    .facts dd { font-weight: 500; margin-bottom: 6px; }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .socials a {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(240,122,58,0.12), rgba(123,94,167,0.14));
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .socials a:hover {
+      background: linear-gradient(135deg, rgba(240,122,58,0.22), rgba(123,94,167,0.24));
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--orange), var(--purple));
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(92, 61, 138, 0.06);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--purple);
+      box-shadow: 0 0 0 3px rgba(123, 94, 167, 0.15);
+    }
+    .tl-item.sugar::before { border-color: var(--orange); }
+    .tl-year {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--purple);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .tl-item h4 { font-size: 1.02rem; margin-bottom: 4px; }
+    .tl-item p { font-size: 0.9rem; color: var(--muted); }/* Works grid */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--orange), var(--purple));
+      color: #fff;
+      border-color: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(92, 61, 138, 0.06);
+    }
+    .work-card .role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .work-card h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .work-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Bilibili */
+    .bili-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .bili-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .bili-col h4 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bili-col ul { list-style: none; }
+    .bili-col li {
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      padding-left: 12px;
+      position: relative;
+    }
+    .bili-col li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+    .bili-col a { color: var(--ink); }
+    .bili-col a:hover { color: var(--orange); }/* Quotes */
+    .quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .quote {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      position: relative;
+    }
+    .quote::before {
+      content: "“";
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--purple-soft);
+      position: absolute;
+      top: 8px;
+      left: 14px;
+    }
+    .quote p {
+      padding-left: 18px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .quote cite {
+      display: block;
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* Photo wall */
+    .photo-wall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .photo {
+      aspect-ratio: 3/4;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(240,122,58,0.25), rgba(123,94,167,0.35));
+      position: relative;
+      box-shadow: 0 8px 24px rgba(92, 61, 138, 0.08);
+    }
+    .photo:nth-child(3n) { grid-row: span 1; }
+    .photo .label {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.9);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Fan messages */
+    .message-form {
+      display: grid;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .message-form input,
+    .message-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .message-form input:focus,
+    .message-form textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(123, 94, 167, 0.12);
+    }
+    .message-form textarea { min-height: 90px; resize: vertical; }
+    .message-form button {
+      justify-self: start;
+      border: none;
+      background: linear-gradient(135deg, var(--orange), var(--purple));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .message-form button:hover { opacity: 0.92; }
+    .messages {
+      display: grid;
+      gap: 12px;
+    }
+    .msg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+    }
+    .msg .nick {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .msg .text {
+      grid-column: 1 / -1;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .msg .time {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .like-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--purple-deep);
+      font-weight: 500;
+    }
+    .like-btn.liked {
+      background: linear-gradient(135deg, rgba(240,122,58,0.15), rgba(123,94,167,0.18));
+      border-color: var(--purple-soft);
+    }/* Updates */
+    .updates {
+      display: grid;
+      gap: 12px;
+    }
+    .update {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .update .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--orange), var(--purple));
+      flex-shrink: 0;
+    }
+    .update .date {
+      font-size: 0.78rem;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .update p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 22px 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer .heart {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--orange), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 360px; margin: 0 auto; }
+      .profiles, .quotes, .bili-grid { grid-template-columns: 1fr; }
+      .photo-wall { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">Emibonnie</div>
+      <div class="nav-links">
+        <a href="#profiles">人物</a>
+        <a href="#timeline">时间线</a>
+        <a href="#works">作品</a>
+        <a href="#bilibili">B站物料</a>
+        <a href="#quotes">语录</a>
+        <a href="#photos">照片墙</a>
+        <a href="#messages">留言</a>
+        <a href="#updates">动态</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="hero-badge"><span></span> GMM GL 官配 · 粉丝名 Any</div>
+      <h1>有 <em>Emi</em> 就有 <em>Bonnie</em></h1>
+      <p>
+        泰国 GMMTV 演员、Riser Music 双人组合 Emibonnie。
+        从《Us 我们的爱》到《Moonshadow 月影》，从荧幕到舞台，橙与紫的宇宙一直在发光。
+      </p>
+      <div class="hero-meta">
+        <span class="chip">应援色 · 橙 × 紫</span>
+        <span class="chip">CP 名 · Emibonnie</span>
+        <span class="chip">孩子 · Any</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <strong>Emi · Bonnie</strong>
+        <span>演员 · 歌手 · 搭档 · 家人</span>
+      </div>
+    </div>
+  </header>
+<!-- 人物介绍 -->
+  <section id="profiles">
+    <div class="section-head">
+      <h2>人物介绍</h2>
+      <p>透过公开资料与数据组介绍，认识她们。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="profiles">
+      <article class="profile">
+        <div class="tag">Emi</div>
+        <h3>Thasorn Klinnium</h3>
+        <div class="name-th">ทสร กลิ่นเนียม · 朱名怡</div>
+        <dl class="facts">
+          <div><dt>生日</dt><dd>1998.04.25</dd></div>
+          <div><dt>身高</dt><dd>165 cm</dd></div>
+          <div><dt>星座</dt><dd>金牛座</dd></div>
+          <div><dt>国籍</dt><dd>泰中混血</dd></div>
+          <div><dt>公司</dt><dd>GMMTV / Riser Music</dd></div>
+          <div><dt>喜欢的颜色</dt><dd>橘色、白色、黑色</dd></div>
+        </dl>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);">
+          从 2020 年在 Facebook 看到招募成为《Why R U?》临时演员起步，到《Girl from Nowhere 2》《Beauty Newbie》，再在《Us》中饰演 Pam，成为 GMM GL 的重要面孔。
+        </p>
+        <div class="socials">
+          <a href="https://www.instagram.com/emiamily" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/emiamily" target="_blank" rel="noopener">𝕏</a>
+          <a href="https://www.tiktok.com/@emiamily" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://linktr.ee/thasornofficial" target="_blank" rel="noopener">Linktree</a>
+        </div>
+      </article>
+
+      <article class="profile">
+        <div class="tag" style="color:var(--purple);">Bonnie</div>
+        <h3>Pattraphus Borattasuwan</h3>
+        <div class="name-th">ภัทราภัสร์ โบรัชตะสุวรรณ์ · 原名 Pussarasorn Bosuwan</div>
+        <dl class="facts">
+          <div><dt>生日</dt><dd>2004.01.27</dd></div>
+          <div><dt>身高</dt><dd>164 cm</dd></div>
+          <div><dt>星座</dt><dd>水瓶座</dd></div>
+          <div><dt>国籍</dt><dd>泰国</dd></div>
+          <div><dt>公司</dt><dd>GMMTV / Riser Music</dd></div>
+          <div><dt>喜欢的颜色</dt><dd>紫色、粉色、黑色</dd></div>
+        </dl>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);">
+          模特出身，2024 年以《High School Frenemy》Peeta 一角正式出道，获 2025 Mint Award 新人奖。在《Us》中饰演 Dokrak，与 Emi 成为官配，并共同组成 Riser 双人组合。
+        </p>
+        <div class="socials">
+          <a href="https://www.instagram.com/beonnnie" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/beonnnie" target="_blank" rel="noopener">𝕏</a>
+          <a href="https://www.tiktok.com/@beobonny" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://linktr.ee/aboutbonnie" target="_blank" rel="noopener">Linktree</a>
+        </div>
+      </article>
+    </div>
+  </section>
+<!-- 入行 + 糖点时间线 -->
+  <section id="timeline">
+    <div class="section-head">
+      <h2>入行时间线 · 糖点时间线</h2>
+      <p>从各自起步，到成为 Emibonnie。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <h4>Emi 入行</h4>
+        <p>透过 Facebook 招募成为《Why R U?》临时演员，正式踏入演艺圈。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021–2022</div>
+        <h4>Emi 崭露头角</h4>
+        <p>《Girl from Nowhere 2》Nana、《School Tales》等作品，积累观众缘。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023–2024</div>
+        <h4>GMMTV 与 Bonnie 出道</h4>
+        <p>Emi 签约 GMMTV；Bonnie 以模特身份被发掘，2024 年在《High School Frenemy》饰演 Peeta 出道。</p>
+      </div>
+      <div class="tl-item sugar">
+        <div class="tl-year">2025.01</div>
+        <h4>《Us 我们的爱》首播</h4>
+        <p>Emi 饰 Pam，Bonnie 饰 Dokrak。两人首次正式搭档，CP 名 Emibonnie 迅速走红，粉丝名定为 Any。</p>
+      </div>
+      <div class="tl-item sugar">
+        <div class="tl-year">2025</div>
+        <h4>奖项与 OST</h4>
+        <p>Emi 获 Kazz / Howe Rising Female；OST《More Than Words》获 JOOX Best Y Series Soundtrack。两人获 HOWE Best Couple 提名。</p>
+      </div>
+      <div class="tl-item sugar">
+        <div class="tl-year">2026.02.24</div>
+        <h4>Riser Music 双人组合出道</h4>
+        <p>以 EMIBONNIE 名义推出数字单曲《ยิ่งชิดยิ่งคิด (Fall For You)》，正式成为音乐组合。</p>
+      </div>
+      <div class="tl-item sugar">
+        <div class="tl-year">2026</div>
+        <h4>《Moonshadow 月影》与舞台</h4>
+        <p>二搭 GL《Moonshadow》（Chan / Key），并有 Love Session 等舞台与海外 Fan Meeting。官方吉祥物「女儿」Any 同步陪伴粉丝。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品 -->
+  <section id="works">
+    <div class="section-head">
+      <h2>作品栏目</h2>
+      <p>影视 · 音乐 · 舞台 · 杂志</p>
+      <div class="divider"></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tv">影视作品</button>
+      <button class="tab-btn" data-tab="music">音乐作品</button>
+      <button class="tab-btn" data-tab="stage">舞台</button>
+      <button class="tab-btn" data-tab="mag">杂志</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-tv">
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="role">2025 · GL 主演</div>
+          <h4>Us 我们的爱</h4>
+          <p><strong>Pam</strong>（Emi）：牙科学生，表面冷静的「冰山公主」，内心有创伤与柔软。<br>
+          <strong>Dokrak</strong>（Bonnie）：画廊咖啡店打工的女孩，乐观、直接、热爱艺术，悄悄喜欢 Pam。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">2026 · GL 主演</div>
+          <h4>Moonshadow 月影</h4>
+          <p><strong>Chan</strong>（Emi）：成功女商人，与 Key 一夜之后关系逐渐复杂。<br>
+          <strong>Key</strong>（Bonnie）：魅力与叛逆并存的年轻女性，主动靠近 Chan。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">2024 · 出道作</div>
+          <h4>High School Frenemy</h4>
+          <p><strong>Peeta</strong>（Bonnie）：支持角色，出道作，为她赢得 2025 Mint Award 新人奖。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">其他</div>
+          <h4>Me and Thee · Girl Rules 等</h4>
+          <p>Bonnie 在《Me and Thee》饰 Lookplub；两人亦有客串与其他 GMM 作品，持续拓展戏路。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-music">
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="role">2026.02 · Riser 出道曲</div>
+          <h4>Fall For You (ยิ่งชิดยิ่งคิด)</h4>
+          <p>越靠近越想念。双人组合首支数字单曲，奠定 Emibonnie 在音乐上的官方身份。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">2025 · Us OST</div>
+          <h4>More Than Words / Between Us 等</h4>
+          <p>剧集原声带作品，情感细腻，部分曲目获年度 Y 剧 OST 相关奖项肯定。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">其他</div>
+          <h4>Love Language · Red Kiss 等</h4>
+          <p>后续单曲与合作曲，持续以音乐延伸荧幕上的情感世界。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-stage">
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="role">演唱会 / 专场</div>
+          <h4>EMIBONNIE : LOVE SESSION</h4>
+          <p>双人音乐舞台，现场演绎出道曲与剧集相关曲目，歌品与互动并重。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">Fan Meeting</div>
+          <h4>台北 / 新加坡 / 香港 / 大阪 等</h4>
+          <p>多场海外见面会，宠粉互动与「一家三口」Any 同台，成为粉丝记忆点。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">其他</div>
+          <h4>Blush Blossom Fan Fest 等</h4>
+          <p>与 GMM 其他女演员共同参与的大型粉丝活动与节庆舞台。</p>
+        </div>
+      </div>
+    </div>
+<div class="tab-panel" id="tab-mag">
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="role">时尚 / 专访</div>
+          <h4>ELLE · Harper's Bazaar 等</h4>
+          <p>封面与内页专访，分享搭档默契、角色准备与私下相处方式。</p>
+        </div>
+        <div class="work-card">
+          <div class="role">品牌</div>
+          <h4>个人与合作企划</h4>
+          <p>Emi 有个人品牌方向，Bonnie 亦有时尚与美妆相关露出，可持续补充具体刊期与图。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B站物料 -->
+  <section id="bilibili">
+    <div class="section-head">
+      <h2>B站物料</h2>
+      <p>按「剧 / 音乐剧 / Riser」分类整理，可自行替换为最新链接。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="bili-grid">
+      <div class="bili-col">
+        <h4>剧</h4>
+        <ul>
+          <li><a href="https://www.bilibili.com/video/BV1g3F4enEWy/" target="_blank" rel="noopener">Us 我们的爱 混剪 / 高甜合集</a></li>
+          <li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">Moonshadow 月影 相关切片（待更新）</a></li>
+          <li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">幕后花絮 · 访谈合集（待更新）</a></li>
+        </ul>
+      </div>
+      <div class="bili-col">
+        <h4>音乐剧 / 舞台</h4>
+        <ul>
+          <li><a href="https://www.bilibili.com/video/BV1VmNwzoEBp/" target="_blank" rel="noopener">Love Session 演唱会录屏</a></li>
+          <li><a href="https://www.bilibili.com/video/BV1tgnSzHEtu/" target="_blank" rel="noopener">香港 Fan Meeting 全程</a></li>
+          <li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">其他舞台 / 音乐剧物料（待更新）</a></li>
+        </ul>
+      </div>
+      <div class="bili-col">
+        <h4>Riser</h4>
+        <ul>
+          <li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">Fall For You 官方 MV / 歌词版</a></li>
+          <li><a href="https://www.bilibili.com/video/BV1PaQ3YGESU/" target="_blank" rel="noopener">亲自设计粉丝娃娃 Any 官方记录</a></li>
+          <li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">录音室 / MV 花絮（待更新）</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 语录 -->
+  <section id="quotes">
+    <div class="section-head">
+      <h2>采访语录</h2>
+      <p>关于彼此、关于角色、关于在一起的时光。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote">
+        <p>P’Mi 像姐姐、像朋友……像我的一切。她支持我做的每一件事，宠我。我不知道还能在哪里找到像她这样的人。</p>
+        <cite>— Bonnie，关于 Emi</cite>
+      </blockquote>
+      <blockquote class="quote">
+        <p>成为 Emibonnie 之后，我才真正开始觉得更有自信、更安定。Bonnie 把颜色带进了我的生活。</p>
+        <cite>— Emi，关于搭档与成长</cite>
+      </blockquote>
+      <blockquote class="quote">
+        <p>我只叫她 Bonnie。而 Bonnie 叫我 P’Mi——只有她可以这样叫，别人只能叫 Emi。</p>
+        <cite>— 关于专属称呼</cite>
+      </blockquote>
+      <blockquote class="quote">
+        <p>我们就像把彼此的光照进对方的生活，在相处里互相补足、接住对方。</p>
+        <cite>— 实境与公开场合中的相处描述</cite>
+      </blockquote>
+    </div>
+  </section>
+<!-- 照片墙 -->
+  <section id="photos">
+    <div class="section-head">
+      <h2>照片墙</h2>
+      <p>单人 · 双人 · 合照。正式图请替换为数据组 / 官方授权素材。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="photo-wall">
+      <div class="photo"><span class="label">Emi</span></div>
+      <div class="photo" style="background:linear-gradient(160deg,#7b5ea7,#f07a3a);"><span class="label">双人</span></div>
+      <div class="photo"><span class="label">Bonnie</span></div>
+      <div class="photo" style="background:linear-gradient(200deg,#f4a261,#5c3d8a);"><span class="label">合照</span></div>
+      <div class="photo" style="background:linear-gradient(120deg,#b8a0d4,#f07a3a);"><span class="label">舞台</span></div>
+      <div class="photo"><span class="label">杂志</span></div>
+      <div class="photo" style="background:linear-gradient(180deg,#f07a3a88,#7b5ea7);"><span class="label">日常</span></div>
+      <div class="photo"><span class="label">Any</span></div>
+    </div>
+  </section>
+
+  <!-- 留言区 -->
+  <section id="messages">
+    <div class="section-head">
+      <h2>粉丝留言区</h2>
+      <p>留下昵称与想说的话。发布后其他 Any 可以点赞。（本机保存演示）</p>
+      <div class="divider"></div>
+    </div>
+    <form class="message-form" id="msgForm">
+      <input type="text" id="nick" placeholder="昵称" maxlength="24" required />
+      <textarea id="content" placeholder="想对 EmiBonnie 或 Any 说的话…" maxlength="300" required></textarea>
+      <button type="submit">发布留言</button>
+    </form>
+    <div class="messages" id="msgList"></div>
+  </section>
+
+  <!-- 数据组动态 -->
+  <section id="updates">
+    <div class="section-head">
+      <h2>数据组动态</h2>
+      <p>可在此同步数据组最新发布（示意条目，请替换为真实动态）。</p>
+      <div class="divider"></div>
+    </div>
+    <div class="updates">
+      <div class="update">
+        <div class="dot"></div>
+        <div>
+          <div class="date">示意 · 近期</div>
+          <p>台北 Fan Meeting 相关行程与福利说明更新中，关注官方与数据组通知。</p>
+        </div>
+      </div>
+      <div class="update">
+        <div class="dot"></div>
+        <div>
+          <div class="date">示意 · 近期</div>
+          <p>《Moonshadow》相关物料与访谈整理持续更新，欢迎在留言区交流。</p>
+        </div>
+      </div>
+      <div class="update">
+        <div class="dot"></div>
+        <div>
+          <div class="date">示意</div>
+          <p>请将本区替换为数据组实际发布的图文与链接，保持站点信息新鲜。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made for <span class="heart">Any</span> · Emibonnie 橙紫宇宙</p>
+    <p style="margin-top:6px;">非官方粉丝站 · 图片与链接请使用授权素材自行替换</p>
+  </footer>
+
+  <script>
+// Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Messages with localStorage
+    const STORAGE_KEY = "emibonnie_messages_v1";
+
+    function loadMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMessages(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderMessages() {
+      const list = loadMessages();
+      const box = document.getElementById("msgList");
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">还没有留言，来写第一条吧。</p>';
+        return;
+      }
+      box.innerHTML = list
+        .map(
+          (m, i) => `
+        <div class="msg" data-id="${i}">
+          <div class="nick">${escapeHtml(m.nick)}</div>
+          <button type="button" class="like-btn ${m.liked ? "liked" : ""}" data-i="${i}">♥ ${m.likes || 0}</button>
+          <div class="text">${escapeHtml(m.text)}</div>
+          <div class="time">${m.time || ""}</div>
+        </div>`
+        )
+        .join("");
+
+      box.querySelectorAll(".like-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = +btn.dataset.i;
+          const list = loadMessages();
+          if (!list[i]) return;
+          if (list[i].liked) {
+            list[i].likes = Math.max(0, (list[i].likes || 1) - 1);
+            list[i].liked = false;
+          } else {
+            list[i].likes = (list[i].likes || 0) + 1;
+            list[i].liked = true;
+          }
+          saveMessages(list);
+          renderMessages();
+        });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("msgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nick = document.getElementById("nick").value.trim();
+      const text = document.getElementById("content").value.trim();
+      if (!nick || !text) return;
+      const list = loadMessages();
+      list.unshift({
+        nick,
+        text,
+        likes: 0,
+        liked: false,
+        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+      });
+      saveMessages(list);
+      document.getElementById("msgForm").reset();
+      renderMessages();
+    });
+
+    renderMessages();
+  </script>
+</body>
+</html>

@@ -289,51 +289,104 @@
     }
 
     /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 28px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 6px;
-      bottom: 6px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--orange), var(--purple));
-      border-radius: 2px;
-    }
-    .tl-item {
-      position: relative;
-      margin-bottom: 22px;
-      padding: 16px 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(92, 61, 138, 0.06);
-    }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -25px;
-      top: 22px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #fff;
-      border: 3px solid var(--purple);
-      box-shadow: 0 0 0 3px rgba(123, 94, 167, 0.15);
-    }
-    .tl-item.sugar::before { border-color: var(--orange); }
-    .tl-year {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--purple);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-    .tl-item h4 { font-size: 1.02rem; margin-bottom: 4px; }
-    .tl-item p { font-size: 0.9rem; color: var(--muted); }/* Works grid */
+.timeline {
+  position: relative;
+  padding-left: 34px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--orange),
+    #e9a05f,
+    #a78ad5,
+    var(--purple)
+  );
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(123, 94, 167, 0.18);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(92, 61, 138, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tl-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(123, 94, 167, 0.15);
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 25px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--purple);
+  box-shadow:
+    0 0 0 4px rgba(123, 94, 167, 0.13),
+    0 0 12px rgba(123, 94, 167, 0.25);
+}
+
+.tl-item.sugar {
+  border-color: rgba(240, 122, 58, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba(240, 122, 58, 0.09),
+    rgba(123, 94, 167, 0.12)
+  );
+}
+
+.tl-item.sugar::before {
+  border-color: var(--orange);
+  box-shadow:
+    0 0 0 4px rgba(240, 122, 58, 0.13),
+    0 0 12px rgba(240, 122, 58, 0.25);
+}
+
+.tl-year {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.06em;
+  margin-bottom: 9px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(123, 94, 167, 0.11);
+}
+
+.tl-item.sugar .tl-year {
+  color: var(--orange);
+  background: rgba(240, 122, 58, 0.12);
+}
+
+.tl-item h4 {
+  font-size: 1.06rem;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.tl-item p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+}/* Works grid */
     .tabs {
       display: flex;
       flex-wrap: wrap;

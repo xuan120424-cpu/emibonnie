@@ -712,7 +712,29 @@
       .hero-visual { max-width: 360px; margin: 0 auto; }
       .profiles, .quotes, .bili-grid { grid-template-columns: 1fr; }
       .photo-wall { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
+      .nav-inner {
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  order: 3;
+  flex: 0 0 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  gap: 18px;
+  padding: 8px 0;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  flex-shrink: 0;
+}
     }
   </style>
 </head>

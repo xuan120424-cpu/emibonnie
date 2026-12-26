@@ -1196,8 +1196,9 @@ async function renderMessages() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("读取留言失败：", error);
-    box.textContent = "留言加载失败，请稍后重试。";
+  console.error("发布失败：", error);
+  alert("发布失败：" + error.message);
+}
     return;
   }
 

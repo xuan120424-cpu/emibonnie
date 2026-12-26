@@ -1218,6 +1218,39 @@
     });
 
     renderMessages();
+// Active Navigation
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const sections = [...navLinks]
+  .map(link => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+function setActiveLink(id) {
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + id
+    );
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setActiveLink(entry.target.id);
+    }
+  });
+}, {
+  rootMargin: "-20% 0px -65% 0px"
+});
+
+sections.forEach(section => observer.observe(section));
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    setActiveLink(link.getAttribute("href").slice(1));
+  });
+});
   </script>
 </body>
 </html>

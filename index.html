@@ -1114,7 +1114,7 @@
   <section id="messages">
     <div class="section-head">
       <h2>粉丝留言区</h2>
-      <p>留下昵称与想说的话。发布后其他 Any 可以点赞。（本机保存演示）</p>
+      <p>留下昵称与想说的话，让每一份支持都被看见。</p>
       <div class="divider"></div>
     </div>
     <form class="message-form" id="msgForm">
@@ -1161,85 +1161,95 @@
       });
     });
 
-    // Messages with localStorage
-    const STORAGE_KEY = "emibonnie_messages_v1";
+    
 
-    function loadMessages() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
+    // Supabase Fan Messages
 
-    function saveMessages(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
+const SUPABASE_URL = "https://nbkffsgbgkynnfjebxxj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9y2HH2QjXVrewN7BtgV4Rg_yu9HZTg_";
 
-    function renderMessages() {
-      const list = loadMessages();
-      const box = document.getElementById("msgList");
-      if (!list.length) {
-        box.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">还没有留言，来写第一条吧。</p>';
-        return;
-      }
-      box.innerHTML = list
-        .map(
-          (m, i) => `
-        <div class="msg" data-id="${i}">
-          <div class="nick">${escapeHtml(m.nick)}</div>
-          <button type="button" class="like-btn ${m.liked ? "liked" : ""}" data-i="${i}">♥ ${m.likes || 0}</button>
-          <div class="text">${escapeHtml(m.text)}</div>
-          <div class="time">${m.time || ""}</div>
-        </div>`
-        )
-        .join("");
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-      box.querySelectorAll(".like-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const i = +btn.dataset.i;
-          const list = loadMessages();
-          if (!list[i]) return;
-          if (list[i].liked) {
-            list[i].likes = Math.max(0, (list[i].likes || 1) - 1);
-            list[i].liked = false;
-          } else {
-            list[i].likes = (list[i].likes || 0) + 1;
-            list[i].liked = true;
-          }
-          saveMessages(list);
-          renderMessages();
-        });
-      });
-    }
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-    function escapeHtml(s) {
-      return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+async function renderMessages() {
+  const box = document.getElementById("msgList");
 
-    document.getElementById("msgForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nick = document.getElementById("nick").value.trim();
-      const text = document.getElementById("content").value.trim();
-      if (!nick || !text) return;
-      const list = loadMessages();
-      list.unshift({
-        nick,
-        text,
-        likes: 0,
-        liked: false,
-        time: new Date().toLocaleString("zh-CN", { hour12: false }),
-      });
-      saveMessages(list);
-      document.getElementById("msgForm").reset();
-      renderMessages();
+  box.textContent = "正在加载留言……";
+
+  const { data, error } = await supabaseClient
+    .from("fan_messages")
+    .select("id, nickname, content, created_at")
+    .eq("is_approved", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("读取留言失败：", error);
+    box.textContent = "留言加载失败，请稍后重试。";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">还没有留言，来写第一条吧。</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(m => `
+    <div class="msg">
+      <div class="nick">${escapeHtml(m.nickname)}</div>
+      <div class="text">${escapeHtml(m.content)}</div>
+      <div class="time">${escapeHtml(
+        new Date(m.created_at).toLocaleString("zh-CN", {
+          hour12: false
+        })
+      )}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("msgForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const nick = document.getElementById("nick").value.trim();
+  const content = document.getElementById("content").value.trim();
+  const button = e.currentTarget.querySelector('button[type="submit"]');
+
+  if (!nick || !content) return;
+
+  button.disabled = true;
+  button.textContent = "发布中……";
+
+  const { error } = await supabaseClient
+    .from("fan_messages")
+    .insert({
+      nickname: nick,
+      content: content
     });
 
-    renderMessages();
+  if (error) {
+    console.error("发布失败：", error);
+    alert("留言发布失败，请稍后再试。");
+  } else {
+    e.currentTarget.reset();
+    await renderMessages();
+    alert("留言发布成功！");
+  }
+
+  button.disabled = false;
+  button.textContent = "发布留言";
+});
+
+renderMessages();
 // Active Navigation
 const navLinks = document.querySelectorAll(".nav-links a");
 
@@ -1273,6 +1283,6 @@ navLinks.forEach(link => {
     setActiveLink(link.getAttribute("href").slice(1));
   });
 });
-  </script>
+<script>
 </body>
 </html>
